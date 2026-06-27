@@ -15,9 +15,18 @@ private:
     SDL_Texture *texture;
     SDL_Renderer *renderer;
     SDL_Rect rect;
+    PSDL_WINDOW *window;
+
+    void calculateSize(double percentageWidth, double percentageHight, SDL_Rect *rect)
+    {
+        int windowWidth, windowHight;
+        SDL_GetWindowSize(this->window->getWindowHandle(), &windowWidth, &windowHight);
+        rect->w = percentageWidth * (windowWidth / 100);
+        rect->h = percentageHight * (windowHight / 100);
+    }
 
 public:
-    PSDL_Texture(std::string pathToPhoto, SDL_Renderer *renderer, int xPosition, int yPosition, double width, double hight)
+    PSDL_Texture(std::string pathToPhoto, SDL_Renderer *renderer, int xPosition, int yPosition, double width, double hight, PSDL_WINDOW *window)
     {
         SDL_Surface *surface = IMG_Load(pathToPhoto.c_str());
         if (!surface)
@@ -27,12 +36,12 @@ public:
         this->texture = SDL_CreateTextureFromSurface(renderer, surface);
         this->renderer = renderer;
         SDL_FreeSurface(surface);
-        rect.x = xPosition;
-        rect.y = yPosition;
-        rect.h = hight;
-        rect.w = width;
         originalPosition = yPosition;
         destination = yPosition + maxMovementOffset;
+        this->window = window;
+        calculateSize(width, hight, &rect);
+        rect.x = xPosition;
+        rect.y = yPosition;
     }
     ~PSDL_Texture()
     {

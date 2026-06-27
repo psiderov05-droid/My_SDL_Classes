@@ -25,13 +25,15 @@ private:
 public:
     PSDL_Button(std::string pathToInactiveTexture, std::string pathToHoveredTexture,
                 std::string pathToPressedTexture, int xPosition, int yPosition,
-                double width, double hight, SDL_Renderer *renderer)
-        : inactiveTexture(pathToInactiveTexture, renderer, xPosition, yPosition, width, hight),
-          hoveredTexture(pathToHoveredTexture, renderer, xPosition, yPosition, width, hight),
-          pressedTexture(pathToPressedTexture, renderer, xPosition, yPosition, width, hight)
+                double width, double hight, SDL_Renderer *renderer, PSDL_WINDOW *window)
+        : inactiveTexture(pathToInactiveTexture, renderer, xPosition, yPosition, width, hight, window),
+          hoveredTexture(pathToHoveredTexture, renderer, xPosition, yPosition, width, hight, window),
+          pressedTexture(pathToPressedTexture, renderer, xPosition, yPosition, width, hight, window)
     {
-        rect.h = hight;
-        rect.w = width;
+        // I am getting the dimentions for the button from the texture, because it is doing internal calculations how big it should based on it's relations to the screen
+        // It dose not matter which texture I pick, only that I pick one from the 3.
+        rect.h = inactiveTexture.getHight();
+        rect.w = inactiveTexture.getWidth();
         rect.x = xPosition;
         rect.y = yPosition;
     }
