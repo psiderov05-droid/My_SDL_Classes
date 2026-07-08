@@ -25,8 +25,16 @@ private:
         rect->h = percentageHight * (windowHight / 100);
     }
 
+    void calculatePosition(double unitsForX, double unitsFroY, SDL_Rect *rect)
+    {
+        int windowWidth, windowHight;
+        SDL_GetWindowSize(this->window->getWindowHandle(), &windowWidth, &windowHight);
+        rect->x = unitsForX * windowWidth / 100;
+        rect->y = unitsFroY * windowHight / 100;
+    }
+
 public:
-    PSDL_Texture(std::string pathToPhoto, SDL_Renderer *renderer, int xPosition, int yPosition, double width, double hight, PSDL_WINDOW *window)
+    PSDL_Texture(std::string pathToPhoto, SDL_Renderer *renderer, double xPosition, double yPosition, double width, double hight, PSDL_WINDOW *window)
     {
         SDL_Surface *surface = IMG_Load(pathToPhoto.c_str());
         if (!surface)
@@ -40,8 +48,9 @@ public:
         destination = yPosition + maxMovementOffset;
         this->window = window;
         calculateSize(width, hight, &rect);
-        rect.x = xPosition;
-        rect.y = yPosition;
+        calculatePosition(xPosition, yPosition, &rect);
+
+        SDL_SetTextureBlendMode(this->texture, SDL_BLENDMODE_BLEND);
     }
     ~PSDL_Texture()
     {

@@ -1,7 +1,7 @@
 #include <string>
 #include <SDL2/SDL.h>
 #include "PSDL_Texture.h"
-
+#pragma once
 enum ButtonState
 {
     INACTIVE,
@@ -24,7 +24,7 @@ private:
 
 public:
     PSDL_Button(std::string pathToInactiveTexture, std::string pathToHoveredTexture,
-                std::string pathToPressedTexture, int xPosition, int yPosition,
+                std::string pathToPressedTexture, double xPosition, double yPosition,
                 double width, double hight, SDL_Renderer *renderer, PSDL_WINDOW *window)
         : inactiveTexture(pathToInactiveTexture, renderer, xPosition, yPosition, width, hight, window),
           hoveredTexture(pathToHoveredTexture, renderer, xPosition, yPosition, width, hight, window),
@@ -34,8 +34,8 @@ public:
         // It dose not matter which texture I pick, only that I pick one from the 3.
         rect.h = inactiveTexture.getHight();
         rect.w = inactiveTexture.getWidth();
-        rect.x = xPosition;
-        rect.y = yPosition;
+        rect.x = inactiveTexture.getXPosition();
+        rect.y = inactiveTexture.getYPosition();
     }
     ~PSDL_Button()
     {

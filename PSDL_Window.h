@@ -2,7 +2,7 @@
 #include <iostream>
 #include <SDL2/SDL.h>
 #include <utility>
-
+#pragma once
 class PSDL_WINDOW
 {
 private:
