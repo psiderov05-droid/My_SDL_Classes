@@ -1,13 +1,8 @@
 #include <string>
 #include <SDL2/SDL.h>
 #include "PSDL_Texture.h"
+#include "ButtonState.h"
 #pragma once
-enum ButtonState
-{
-    INACTIVE,
-    HOVERED,
-    PRESSED
-};
 
 class PSDL_Button
 {
@@ -37,12 +32,7 @@ public:
         rect.x = inactiveTexture.getXPosition();
         rect.y = inactiveTexture.getYPosition();
     }
-    ~PSDL_Button()
-    {
-        inactiveTexture.~PSDL_Texture();
-        hoveredTexture.~PSDL_Texture();
-        pressedTexture.~PSDL_Texture();
-    }
+    ~PSDL_Button() = default;
 
     void render()
     {
@@ -71,6 +61,38 @@ public:
             break;
         case PRESSED:
             pressedTexture.render();
+            shouldRunFunction = false;
+            break;
+        }
+    }
+
+    void render(Uint8 maxTransparansyLevel)
+    {
+        buttons = SDL_GetMouseState(&mouseX, &mouseY);
+        if (mouseX > rect.x && mouseX < (rect.x + rect.w) && mouseY > rect.y && mouseY < (rect.y + rect.h))
+        {
+            state = HOVERED;
+        }
+        else
+        {
+            state = INACTIVE;
+        }
+
+        if (isButtonPressed)
+        {
+            state = PRESSED;
+        }
+
+        switch (state)
+        {
+        case INACTIVE:
+            inactiveTexture.render(maxTransparansyLevel);
+            break;
+        case HOVERED:
+            hoveredTexture.render(maxTransparansyLevel);
+            break;
+        case PRESSED:
+            pressedTexture.render(maxTransparansyLevel);
             shouldRunFunction = false;
             break;
         }

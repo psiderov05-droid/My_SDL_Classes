@@ -10,6 +10,7 @@ private:
     static const int maxMovementOffset = 20; // used as a boundry for the talking animations
     int originalPosition;
     int destination;
+    float transparancyLevel = 0;
     bool moveUp = false;
     bool moveDown = false;
     SDL_Texture *texture;
@@ -57,9 +58,40 @@ public:
         SDL_DestroyTexture(this->texture);
     }
 
+    // Work on the fading in.
+    // Make the game take a certain amount of frames per second
+    // Then devide the maxTransparancy to the frames per second so that they all take the same time to compleat
+    // Also re-set transparancy to 0 when exiting the menu.
+    void fadeIn(Uint8 *maxTransparansyLevel)
+    {
+        if (transparancyLevel < *maxTransparansyLevel)
+        {
+            if (transparancyLevel < (*maxTransparansyLevel / 2))
+            {
+                transparancyLevel += 1.5;
+            }
+            else
+            {
+                transparancyLevel += 2;
+            }
+            SDL_SetTextureAlphaMod(this->texture, (Uint8)transparancyLevel);
+        }
+    }
+
+    void render(Uint8 maxTransparansyLevel)
+    {
+        fadeIn(&maxTransparansyLevel);
+        SDL_RenderCopy(renderer, texture, nullptr, &rect);
+    }
+
     void render()
     {
         SDL_RenderCopy(renderer, texture, nullptr, &rect);
+    }
+
+    void setTransparancy(double transparancyLevel)
+    {
+        SDL_SetTextureAlphaMod(texture, transparancyLevel);
     }
 
     SDL_Texture *getTexture()

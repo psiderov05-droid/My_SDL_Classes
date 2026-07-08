@@ -20,6 +20,8 @@ private:
     SDL_Renderer *renderer;
     SDL_Rect rect;
     PSDL_WINDOW *window;
+    Uint8 transparancyLevel = 0;
+    bool shouldSetTransparancyFlag = false;
     const double hightForSmallFont = 2;
     const double hightForMiddleFont = 4;
     const double hightForLargeFont = 10;
@@ -84,9 +86,35 @@ public:
         SDL_DestroyTexture(this->texture);
     }
 
+    void fadeIn(Uint8 *maxTransparansyLevel)
+    {
+        if (transparancyLevel < *maxTransparansyLevel)
+        {
+            transparancyLevel += 1.5;
+            SDL_SetTextureAlphaMod(this->texture, (Uint8)transparancyLevel);
+        }
+    }
+
+    void renderFadeIn(Uint8 maxTransparansyLevel)
+    {
+        fadeIn(&maxTransparansyLevel);
+        SDL_RenderCopy(renderer, texture, nullptr, &rect);
+    }
+
+    void render(Uint8 transparansyLevel)
+    {
+        SDL_SetTextureAlphaMod(this->texture, transparansyLevel);
+        SDL_RenderCopy(renderer, texture, nullptr, &rect);
+    }
+
     void render()
     {
         SDL_RenderCopy(renderer, texture, nullptr, &rect);
+    }
+
+    void setTransparancyLeve(Uint8 transparancyLevel)
+    {
+        SDL_SetTextureAlphaMod(this->texture, transparancyLevel);
     }
 
     int getXPosition()
@@ -123,5 +151,15 @@ public:
     void setHight(double hight)
     {
         this->rect.h = hight;
+    }
+
+    bool getShouldSetTransparancyFlag()
+    {
+        return shouldSetTransparancyFlag;
+    }
+
+    void setShouldSetTransparancyFlag(bool shouldSetTransparancyFlag)
+    {
+        this->shouldSetTransparancyFlag = shouldSetTransparancyFlag;
     }
 };

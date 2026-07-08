@@ -46,6 +46,7 @@ public:
                 mouseY > longPart.getYPosition() &&
                 mouseY < longPart.getYPosition() + longPart.getHight())
             {
+                shortPart.setXPosition(mouseX - shortPart.getWidth() / 2);
                 shouldDrag = true;
             }
             break;
@@ -67,6 +68,13 @@ public:
             }
             break;
         }
+    }
+
+    void render(Uint8 maxTransparncyLevel)
+    {
+        longPart.render(maxTransparncyLevel);
+        shortPart.render(maxTransparncyLevel);
+        title.render(maxTransparncyLevel);
     }
 
     void render()
