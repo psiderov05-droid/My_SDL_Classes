@@ -21,7 +21,6 @@ private:
     SDL_Rect rect;
     PSDL_WINDOW *window;
     Uint8 transparancyLevel = 0;
-    bool shouldSetTransparancyFlag = false;
     const double hightForSmallFont = 2;
     const double hightForMiddleFont = 4;
     const double hightForLargeFont = 10;
@@ -112,9 +111,9 @@ public:
         SDL_RenderCopy(renderer, texture, nullptr, &rect);
     }
 
-    void setTransparancyLeve(Uint8 transparancyLevel)
+    void setTransparancyLeve(Uint8 transparancyLevelLocal)
     {
-        SDL_SetTextureAlphaMod(this->texture, transparancyLevel);
+        SDL_SetTextureAlphaMod(this->texture, transparancyLevelLocal);
     }
 
     int getXPosition()
@@ -151,15 +150,5 @@ public:
     void setHight(double hight)
     {
         this->rect.h = hight;
-    }
-
-    bool getShouldSetTransparancyFlag()
-    {
-        return shouldSetTransparancyFlag;
-    }
-
-    void setShouldSetTransparancyFlag(bool shouldSetTransparancyFlag)
-    {
-        this->shouldSetTransparancyFlag = shouldSetTransparancyFlag;
     }
 };

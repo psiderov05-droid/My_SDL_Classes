@@ -3,5 +3,8 @@ enum ButtonState
 {
     INACTIVE,
     HOVERED,
-    PRESSED
+    PRESSED,
+    CHANGE_TO_TRANSPARENT,
+    CHANGE_TO_SOLID,
+    RUN_FUNCTION
 };
